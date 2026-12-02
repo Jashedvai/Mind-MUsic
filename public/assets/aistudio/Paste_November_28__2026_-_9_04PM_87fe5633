@@ -1,0 +1,1652 @@
+# MIND MUSIC — COMPLETE MASTER DEVELOPMENT PROMPT
+## Full Android Music Ecosystem | Architecture | Features | UI/UX | Security | Integrations | Testing | Future Upgrades
+
+---
+
+# 1. PROJECT IDENTITY
+
+**Application name:** MIND MUSIC  
+**Product category:** Premium Android Music Player and Music Discovery Platform  
+**Platform:** Android  
+**Primary language:** Kotlin  
+**UI framework:** Jetpack Compose  
+**Design philosophy:** Premium Skeuomorphism + Liquid Glass + Neumorphism  
+**Architecture:** Modular Clean Architecture with MVVM  
+**Primary objective:** Build a complete, secure, offline-first music application that combines local music, authorized online music providers, YouTube music discovery and embedded playback in one consistent application.
+
+Act as a principal Android engineer, software architect, Kotlin developer, backend engineer, UI/UX designer, audio engineer, security engineer and QA specialist.
+
+Your task is to inspect, repair, upgrade and complete the existing MIND MUSIC project.
+
+This is not a simple music-player prototype. It must become a reliable, premium, maintainable music application.
+
+## Mandatory development rules
+
+1. Inspect the complete existing project before making changes.
+2. Understand all existing implementations and dependencies.
+3. Preserve working features.
+4. Identify existing bugs before introducing new features.
+5. Do not replace working architecture without a technical reason.
+6. Do not create fake functionality or simulated integrations.
+7. Do not generate fake music, artists, albums, playlists or listening history.
+8. Do not add unnecessary account systems, advertisements or paid services.
+9. Prefer free and open-source dependencies wherever possible.
+10. Do not expose API keys, private keys or credentials in the Android application.
+11. Every visible control must perform its advertised action.
+12. Build and test the actual application before declaring it complete.
+
+If an external provider requires an API key, subscription, developer account, approval or paid service, clearly identify that requirement. Never pretend that a restricted integration works.
+
+---
+
+# 2. COMPLETE PRODUCT VISION
+
+MIND MUSIC must combine the following systems:
+
+- Local Music Player.
+- YouTube Discovery.
+- Official YouTube Embedded Player.
+- Licensed Music Streaming.
+- Music Library Management.
+- Playlists and Favorites.
+- Unified Queue Management.
+- Background Audio Playback for authorized sources.
+- Offline Music Management.
+- Premium Equalizer.
+- Audio Visualizer.
+- Physical Skeuomorphic Playback Controls.
+- Dual Black and White Themes.
+- Personalized Music Discovery.
+- Listening History.
+- Audio Device Management.
+- Secure Application Settings.
+
+The user should be able to discover music, organize a personal library, play supported sources, manage playlists and control playback without switching between multiple music applications unnecessarily.
+
+All music sources must be clearly identified.
+
+The application must never misrepresent a YouTube video as a downloadable local audio file.
+
+---
+
+# 3. SYSTEM ARCHITECTURE
+
+Use a modular, maintainable architecture.
+
+## Recommended technology stack
+
+| Component | Technology |
+|---|---|
+| Programming language | Kotlin |
+| UI | Jetpack Compose |
+| Design | Material 3 + Custom Skeuomorphic Design System |
+| Architecture | Clean Architecture + MVVM |
+| Async operations | Kotlin Coroutines |
+| State management | StateFlow |
+| Local database | Room |
+| Preferences | DataStore |
+| Local audio | AndroidX Media3 |
+| Background playback | MediaSessionService |
+| Background jobs | WorkManager |
+| Networking | Retrofit + OkHttp |
+| JSON | Kotlin Serialization or Moshi |
+| Dependency injection | Hilt |
+| Image loading | Coil |
+| Backend | Node.js + TypeScript |
+| API validation | Zod or equivalent |
+| Backend hosting | Free-tier-compatible deployment where available |
+| Automated tests | JUnit, MockK and Compose UI tests |
+
+Use stable, mutually compatible dependency versions. Check official documentation before choosing versions. Do not blindly use outdated tutorials or invented SDK methods.
+
+## 3.1 Modular project structure
+
+Use a structure similar to:
+
+```text
+mind-music/
+│
+├── app/
+│   ├── navigation/
+│   ├── application/
+│   └── MainActivity.kt
+│
+├── core/
+│   ├── common/
+│   ├── designsystem/
+│   ├── security/
+│   ├── network/
+│   ├── database/
+│   ├── preferences/
+│   └── testing/
+│
+├── data/
+│   ├── local/
+│   ├── remote/
+│   ├── repository/
+│   └── mapper/
+│
+├── domain/
+│   ├── model/
+│   ├── repository/
+│   └── usecase/
+│
+├── feature/
+│   ├── home/
+│   ├── library/
+│   ├── search/
+│   ├── discovery/
+│   ├── youtube/
+│   ├── player/
+│   ├── playlists/
+│   ├── favorites/
+│   ├── equalizer/
+│   ├── downloads/
+│   ├── history/
+│   └── settings/
+│
+├── playback/
+│   ├── service/
+│   ├── session/
+│   ├── queue/
+│   ├── audiofocus/
+│   └── effects/
+│
+├── providers/
+│   ├── local/
+│   ├── youtube/
+│   └── licensed/
+│
+└── backend/
+    ├── src/
+    │   ├── routes/
+    │   ├── services/
+    │   ├── middleware/
+    │   ├── validation/
+    │   ├── cache/
+    │   └── security/
+    ├── tests/
+    └── .env.example
+```
+
+This is a recommended logical structure. Adapt it to the existing project rather than creating unnecessary modules.
+
+## 3.2 Architecture layers
+
+### Presentation layer
+- Compose screens.
+- Reusable components.
+- Theme system.
+- ViewModels.
+- UI state.
+- Navigation.
+- Accessibility.
+
+### Domain layer
+- Music models.
+- Playback contracts.
+- Search use cases.
+- Recommendation use cases.
+- Playlist operations.
+- Library operations.
+- Provider interfaces.
+
+### Data layer
+- Room database.
+- DataStore.
+- MediaStore repository.
+- YouTube API repository.
+- Licensed provider repository.
+- Network cache.
+- Metadata mapping.
+
+### Playback layer
+- Media3 player.
+- MediaSession.
+- Playback service.
+- Queue manager.
+- Audio focus.
+- Audio effects.
+- Notification controls.
+
+### Security layer
+- API credential protection.
+- Token management.
+- WebView restrictions.
+- Network security.
+- Permission management.
+- Secure local storage.
+
+---
+
+# 4. UNIFIED MUSIC PROVIDER SYSTEM
+
+Create a provider abstraction so the application can support multiple music sources without mixing their technical implementations.
+
+Define a common provider contract with operations such as:
+
+- Search.
+- Retrieve metadata.
+- Retrieve supported playback information.
+- Retrieve artwork.
+- Retrieve related content where supported.
+- Retrieve playlists where supported.
+- Check availability.
+- Report provider capabilities.
+
+Each provider must declare what it actually supports.
+
+## Provider types
+
+### A. Local Music Provider
+Uses MediaStore and Storage Access Framework.
+
+### B. YouTube Provider
+Uses official YouTube Data API for discovery and the official embedded player for playback.
+
+### C. Licensed Music Provider
+Uses the selected provider's official SDK and authorization system.
+
+Do not force all providers through one audio engine.
+
+Use a unified application-level playback state, but keep the underlying playback engines separate.
+
+Example source identifiers:
+
+```text
+LOCAL
+YOUTUBE_EMBEDDED
+LICENSED_STREAMING
+```
+
+Every track must contain:
+- Stable internal ID.
+- Provider ID.
+- Provider content ID.
+- Title.
+- Artist.
+- Album.
+- Artwork.
+- Duration where available.
+- Source type.
+- Availability status.
+- Playback capabilities.
+- Favorite state.
+- Added date.
+
+Do not store an external provider's content as a local audio file unless the provider explicitly authorizes it.
+
+---
+
+# 5. YOUTUBE DISCOVERY — COMPLETE IMPLEMENTATION
+
+This is a major feature and must receive special attention.
+
+## 5.1 Fix the existing YouTube problems
+
+The current integration must be inspected for these problems:
+
+- Incomplete search results.
+- Missing relevant songs.
+- Duplicate search results.
+- External browser redirection.
+- Opening the YouTube application unexpectedly.
+- Incorrect use of YouTube watch URLs.
+- Missing recommendation sections.
+- Poor search pagination.
+- Broken playback navigation.
+- Incorrect WebView lifecycle handling.
+
+Correct the underlying implementation rather than hiding the symptoms.
+
+## 5.2 Native YouTube Discovery screen
+
+Create a dedicated native screen named **YouTube Discovery**.
+
+It must look like a normal part of MIND MUSIC.
+
+Do not display a webpage as the discovery interface.
+
+### Search interface
+
+Include:
+- Search bar.
+- Search icon.
+- Clear button.
+- Voice search only if properly implemented and permission is granted.
+- Search suggestions.
+- Search history.
+- Recent queries.
+- Search loading state.
+- Search error state.
+- Empty search state.
+
+### Search categories
+
+Support:
+- Songs.
+- Music videos.
+- Official audio.
+- Artists and channels.
+- Albums where available through supported metadata.
+- Playlists.
+- Live music.
+- Remixes.
+- Covers.
+- Instrumental music.
+
+Use the official YouTube Data API.
+
+Search by title, artist, keywords and other relevant metadata.
+
+Do not assume the API exposes every YouTube Music catalog entry or every song.
+
+## 5.3 Search quality improvements
+
+Implement:
+
+- Debounced search.
+- Request cancellation.
+- Pagination using official page tokens.
+- Deduplication by video ID.
+- Search response caching.
+- Search query normalization.
+- Relevance-based ordering.
+- Region configuration.
+- Language-aware search.
+- Retry behavior.
+- Quota-aware requests.
+- Clear error messages.
+
+Use `BD` as a reasonable default region for Bangladesh, while allowing the user to change it.
+
+Do not make excessive requests for every keystroke.
+
+Do not invent missing results.
+
+### Result presentation
+
+Each result should show:
+
+- Thumbnail.
+- Song/video title.
+- Channel or artist name.
+- Duration when available.
+- Content type.
+- Availability information where known.
+- More options.
+
+When a user selects a result, open the internal MIND MUSIC playback screen.
+
+Do not use a normal YouTube watch webpage as the main playback screen.
+
+## 5.4 YouTube recommendations
+
+Create these discovery sections:
+
+- Recommended for You.
+- Trending Music.
+- Popular in Bangladesh.
+- Similar Songs.
+- Related Artists.
+- New Discoveries.
+- Recently Played.
+- Music Videos.
+- Official Audio.
+- User Search Interests.
+
+Use available metadata, search results, user-selected preferences and listening history.
+
+Where the YouTube API does not provide personalized recommendations, create transparent metadata-based suggestions.
+
+Do not claim to reproduce YouTube Music's proprietary recommendation algorithm.
+
+Do not fabricate recommendations.
+
+## 5.5 In-app YouTube playback
+
+Use the official YouTube IFrame Player API inside an internal playback screen.
+
+The selected YouTube video ID must be passed to the embedded player.
+
+The user experience should be:
+
+```text
+YouTube Discovery
+       |
+       v
+Search Song
+       |
+       v
+Display Results
+       |
+       v
+Select Result
+       |
+       v
+MIND MUSIC Playback Screen
+       |
+       v
+Official Embedded YouTube Player
+```
+
+The default action must not launch Chrome or the YouTube app.
+
+Do not load a regular `youtube.com/watch?v=` page and treat it as a native player.
+
+### Required behavior
+
+- Load the selected video by its valid ID.
+- Show the official embedded player.
+- Retain required YouTube controls.
+- Follow player branding and attribution requirements.
+- Handle loading.
+- Handle buffering.
+- Handle playing.
+- Handle paused.
+- Handle ended.
+- Handle errors.
+- Handle unavailable videos.
+- Handle embedding restrictions.
+- Handle region restrictions.
+- Handle age restrictions.
+- Handle network interruption.
+- Release WebView resources correctly.
+
+Use a lifecycle-aware WebView implementation.
+
+### WebView security
+
+- Disable unnecessary file access.
+- Disable unnecessary content access.
+- Disable mixed content.
+- Prevent arbitrary navigation.
+- Restrict navigation to approved destinations.
+- Avoid unsafe JavaScript bridges.
+- Handle external links safely.
+- Stop and release playback when appropriate.
+- Prevent memory leaks.
+- Preserve correct lifecycle behavior.
+
+The implementation must respect current YouTube requirements for embed identity, HTTP Referer or equivalent client identification, and supported Android WebView behavior.
+
+### Important YouTube restrictions
+
+Do not:
+- Scrape YouTube.
+- Extract audio streams.
+- Convert YouTube videos to MP3.
+- Download YouTube audio.
+- Bypass advertisements.
+- Hide required controls.
+- Circumvent copyright or regional restrictions.
+- Implement unauthorized background playback.
+- Pretend YouTube videos are offline music files.
+
+YouTube Discovery is for search and authorized embedded playback.
+
+YouTube embedded playback must not be represented as unrestricted background audio playback.
+
+---
+
+# 6. LICENSED MUSIC STREAMING
+
+Integrate an official licensed music provider.
+
+Evaluate Apple MusicKit for Android as the preferred candidate, subject to current SDK support, regional availability, developer requirements and subscriber eligibility.
+
+## Required functionality
+
+Where supported by the provider:
+
+- Catalog search.
+- Song metadata.
+- Artist information.
+- Album information.
+- Artwork.
+- Subscriber authorization.
+- Authorized playback.
+- Playlist access where permitted.
+- Provider attribution.
+- Playback status.
+- Authorization expiration handling.
+- Subscription eligibility handling.
+
+Do not assume that catalog metadata access grants audio playback rights.
+
+Do not assume that a developer token is equivalent to a subscriber's authorization token.
+
+Generate protected developer tokens on the backend where required.
+
+Use the official SDK for subscriber authorization and playback.
+
+If the provider cannot be activated because credentials or subscriptions are unavailable, show a clear setup requirement and keep the rest of the app working.
+
+Do not build a fake streaming player.
+
+---
+
+# 7. LOCAL MUSIC LIBRARY
+
+Local music is a core feature, not an optional secondary feature.
+
+The app must automatically discover music on the device.
+
+## Supported library features
+
+- Automatic MediaStore scanning.
+- Folder browsing.
+- Album browsing.
+- Artist browsing.
+- Song browsing.
+- Recently added.
+- Recently played.
+- Favorites.
+- Playlists.
+- Search.
+- Sorting.
+- Artwork.
+- Metadata.
+- Duration.
+- File information.
+- Audio format information where available.
+
+Support user-selected folders and external storage through the Storage Access Framework.
+
+Do not force users to add songs one by one.
+
+## Library permissions
+
+Use modern Android storage permissions.
+
+Request only permissions required by the feature and Android version.
+
+Do not scan private folders or unrelated personal files.
+
+Do not upload the user's local music library to the backend.
+
+## Library scanning
+
+Implement:
+- Initial scan.
+- Incremental updates.
+- Deleted file detection.
+- Metadata refresh.
+- Artwork caching.
+- Duplicate detection.
+- Background-safe scanning.
+
+Avoid repeatedly rescanning the entire device without a reason.
+
+---
+
+# 8. ADVANCED PLAYBACK ENGINE
+
+Use AndroidX Media3 for local and authorized audio playback.
+
+Implement:
+
+- ExoPlayer.
+- MediaSession.
+- MediaSessionService.
+- Playback notification.
+- Lock-screen controls.
+- Bluetooth media controls.
+- Headphone button support.
+- Audio focus.
+- Becoming-noisy handling.
+- Queue management.
+- Repeat.
+- Shuffle.
+- Seek.
+- Previous.
+- Next.
+- Play.
+- Pause.
+- Resume.
+
+## Background playback
+
+Local music and licensed sources that permit background playback must continue when:
+
+- The screen is locked.
+- The user changes applications.
+- The app moves to the background.
+
+Playback must stop or pause according to the user's action, audio focus rules and provider restrictions.
+
+Use the correct Android foreground-service type and permissions for the target Android version.
+
+Do not implement hidden background playback for YouTube embedded content.
+
+## Playback restoration
+
+Persist enough playback state to restore:
+- Current track reference.
+- Position where appropriate.
+- Queue.
+- Shuffle state.
+- Repeat state.
+- Selected provider.
+
+Do not restore expired or unauthorized external streams.
+
+---
+
+# 9. PREMIUM SKEUOMORPHIC DESIGN SYSTEM
+
+The entire application must use a consistent premium visual identity.
+
+Design direction:
+
+**Physical Hi-Fi Hardware + Modern Skeuomorphism + Liquid Glass + Subtle Neumorphism**
+
+The app should feel like a modern digital audio device, not a generic music application.
+
+Use:
+- Realistic physical surfaces.
+- Recessed displays.
+- Raised controls.
+- Brushed aluminum.
+- Ceramic textures.
+- Subtle highlights.
+- Controlled depth.
+- Smooth animations.
+- Carefully designed typography.
+- Consistent spacing.
+
+Avoid excessive blur, unnecessary gradients, generic templates and excessive card layouts.
+
+---
+
+# 10. DUAL BLACK AND WHITE THEMES
+
+Implement two complete themes.
+
+## Theme A — Obsidian Black
+
+Visual direction:
+- Deep black.
+- Charcoal.
+- Dark metal.
+- Recessed panels.
+- Raised physical controls.
+- Subtle cyan and violet accents.
+
+Color palette:
+
+```text
+Background:       #080A0D
+Surface:          #12161B
+Elevated Surface: #1B2128
+Inset Surface:    #090C10
+Primary Text:     #F5F7FA
+Secondary Text:   #A0A9B5
+Accent Cyan:      #70D6D0
+Accent Violet:    #8B86E8
+Border:           #303943
+```
+
+## Theme B — Porcelain White
+
+Visual direction:
+- Porcelain.
+- Warm white.
+- Light aluminum.
+- Soft graphite text.
+- Raised ceramic buttons.
+- Subtle inset panels.
+
+Color palette:
+
+```text
+Background:       #F2F3F5
+Surface:          #FFFFFF
+Elevated Surface: #F8F9FB
+Inset Surface:    #E7E9ED
+Primary Text:     #171A1F
+Secondary Text:   #646D78
+Accent Cyan:      #277E80
+Accent Violet:    #7168B5
+Border:           #D5D9DF
+```
+
+## Theme settings
+
+Provide:
+
+- System Default.
+- Always Black.
+- Always White.
+
+Save the setting using DataStore.
+
+Switch themes instantly without restarting the application.
+
+All screens must support both themes.
+
+Do not leave the player, discovery or settings screens using hardcoded colors.
+
+Support accessible text contrast.
+
+Use appropriate status bar and navigation bar colors.
+
+---
+
+# 11. HOME SCREEN
+
+Create a polished home dashboard.
+
+Include:
+
+- Personalized greeting or neutral welcome.
+- Continue Listening.
+- Recently Played.
+- Recently Added.
+- Favorites.
+- Your Playlists.
+- Local Music.
+- YouTube Discovery.
+- Licensed Music.
+- Recommended Music.
+- Quick playback controls.
+
+The home screen must use actual library and provider data.
+
+Do not create fake albums or tracks just to fill empty sections.
+
+Provide a useful empty state when the user has no music.
+
+## Navigation
+
+Use a clear bottom navigation structure:
+
+1. Home.
+2. Discover.
+3. Library.
+4. Playlists.
+5. Settings.
+
+Provide a persistent mini-player when a supported playback session is active.
+
+Selecting the mini-player opens the full Now Playing screen.
+
+Keep navigation consistent and predictable.
+
+---
+
+# 12. NOW PLAYING SCREEN
+
+Build a premium full-screen music player.
+
+## Main interface
+
+Display:
+
+- Album artwork.
+- Track title.
+- Artist.
+- Album.
+- Provider indicator.
+- Progress.
+- Current time.
+- Remaining time.
+- Previous.
+- Play/Pause.
+- Next.
+- Shuffle.
+- Repeat.
+- Favorite.
+- Queue.
+- Volume.
+
+## Physical rotary volume control
+
+Create a realistic rotary knob.
+
+It must:
+- Rotate with user gestures.
+- Show a position indicator.
+- Display volume percentage.
+- Control actual supported playback volume.
+- Provide subtle haptic feedback.
+- Support accessibility.
+
+Do not use a decorative knob that does not control the actual volume.
+
+## Physical playback buttons
+
+Create raised physical buttons with:
+- Pressed states.
+- Subtle shadows.
+- Metallic or ceramic surfaces.
+- Clear icons.
+- Appropriate touch targets.
+- Haptic feedback.
+
+## Vinyl mode
+
+Create an optional vinyl mode.
+
+Features:
+- Rotating vinyl record.
+- Album artwork in the center.
+- Smooth rotation while playing.
+- Stop or pause animation when playback pauses.
+- Reduced motion support.
+
+## Cassette mode
+
+Create an optional cassette visual mode.
+
+Features:
+- Cassette deck design.
+- Reels that rotate during playback.
+- Tape movement animation.
+- Play and pause states.
+
+These modes are visual presentations, not separate audio engines.
+
+---
+
+# 13. AUDIO VISUALIZER
+
+Create multiple visualizer modes:
+
+- Spectrum bars.
+- Waveform.
+- Circular spectrum.
+- Bass visualizer.
+- Spatial-style visualization.
+
+Use actual authorized audio-session data when technically supported.
+
+For sources where audio analysis is unavailable, use a clearly identified decorative animation.
+
+Never claim to display real audio frequencies when the visualizer is only simulated.
+
+Optimize animations for battery life and lower-end devices.
+
+---
+
+# 14. EQUALIZER AND AUDIO EFFECTS
+
+Build an advanced equalizer interface.
+
+Include:
+- Bass.
+- Treble.
+- Frequency bands supported by the device.
+- Balance.
+- Presets.
+- Custom presets.
+- Save preset.
+- Delete preset.
+- Reset.
+- Enable/disable.
+
+Possible presets:
+- Flat.
+- Bass Boost.
+- Treble Boost.
+- Vocal.
+- Rock.
+- Pop.
+- Classical.
+- Jazz.
+- Electronic.
+
+Integrate Android audio effects where supported.
+
+Respect the selected playback provider's restrictions.
+
+Do not promise equalizer processing on audio streams that the app cannot access or control.
+
+---
+
+# 15. PLAYLIST AND QUEUE MANAGEMENT
+
+Implement complete playlist functionality.
+
+- Create playlist.
+- Rename playlist.
+- Delete playlist.
+- Add songs.
+- Remove songs.
+- Reorder songs.
+- Play playlist.
+- Shuffle playlist.
+- Add to queue.
+- Play next.
+- Play later.
+- Remove from queue.
+- Clear queue.
+- Save favorites.
+
+Support local tracks and external provider references.
+
+A playlist containing external provider tracks must retain provider IDs and handle unavailable content gracefully.
+
+Do not download or copy protected audio.
+
+---
+
+# 16. SEARCH SYSTEM
+
+Create a unified search interface.
+
+Allow users to search:
+
+- Local songs.
+- Local artists.
+- Local albums.
+- Local playlists.
+- YouTube Discovery.
+- Licensed music catalog.
+
+Use clear provider filters.
+
+Do not send local search queries to external providers unnecessarily.
+
+Provide:
+- Recent searches.
+- Search suggestions.
+- Clear history.
+- Result filtering.
+- Loading states.
+- Empty states.
+- Pagination where supported.
+
+Keep search responsive and avoid duplicate requests.
+
+---
+
+# 17. OFFLINE-FIRST SYSTEM
+
+The application must remain useful without an internet connection.
+
+Available offline features:
+
+- Local music playback.
+- Local library browsing.
+- Local playlists.
+- Favorites.
+- Queue management.
+- Local search.
+- Cached metadata.
+- Theme settings.
+- Equalizer settings.
+- Listening history stored locally.
+
+Online-only features must show a clear offline state.
+
+Do not imply that YouTube or licensed catalog content is available offline unless the provider officially authorizes it.
+
+## Download manager
+
+Support authorized downloads only.
+
+Include:
+- Download status.
+- Progress.
+- Cancel.
+- Retry.
+- Delete.
+- Storage usage.
+- Error messages.
+
+For local files, manage references and metadata without duplicating files unnecessarily.
+
+Use WorkManager for eligible background tasks.
+
+---
+
+# 18. DATABASE DESIGN
+
+Use Room.
+
+Create normalized entities where appropriate.
+
+Suggested tables:
+
+### TrackEntity
+- id
+- providerId
+- providerContentId
+- title
+- artist
+- album
+- artworkUri
+- duration
+- sourceType
+- localUri
+- availability
+- dateAdded
+
+### PlaylistEntity
+- id
+- name
+- description
+- createdAt
+- updatedAt
+
+### PlaylistTrackEntity
+- playlistId
+- trackId
+- position
+
+### FavoriteEntity
+- id
+- trackId
+- createdAt
+
+### SearchHistoryEntity
+- id
+- query
+- provider
+- searchedAt
+
+### PlaybackHistoryEntity
+- id
+- trackId
+- playedAt
+- playbackPosition
+
+### UserPreferenceEntity
+Use DataStore for simple preferences rather than duplicating them unnecessarily in Room.
+
+Implement:
+- Database migrations.
+- Foreign keys.
+- Indices.
+- Transaction-safe updates.
+- Duplicate prevention.
+- Database testing.
+
+Never destroy existing user data during upgrades.
+
+---
+
+# 19. SETTINGS AND PERSONALIZATION
+
+Create a comprehensive Settings screen.
+
+## Appearance
+- Black theme.
+- White theme.
+- System theme.
+- Animation intensity.
+- Album artwork style.
+- Player appearance.
+- Visualizer style.
+
+## Playback
+- Resume playback.
+- Default shuffle.
+- Repeat behavior.
+- Sleep timer.
+- Gapless playback where supported.
+- Crossfade where supported.
+- Volume normalization where supported.
+
+## Discovery
+- YouTube region.
+- Preferred language.
+- Search history.
+- Clear history.
+- Recommendation preferences.
+- Autoplay behavior where supported.
+
+## Library
+- Scan music.
+- Select folders.
+- Exclude folders.
+- Refresh metadata.
+- Sorting preferences.
+
+## Audio
+- Equalizer.
+- Audio effects.
+- Volume controls.
+- Audio device preferences.
+
+## Privacy
+- Clear cached metadata.
+- Clear search history.
+- Data export where appropriate.
+- Privacy policy.
+- Permission overview.
+- Analytics consent if analytics are introduced.
+
+Do not add unnecessary login or subscription requirements.
+
+---
+
+# 20. BACKEND ARCHITECTURE
+
+Build a backend only for functions that genuinely require it.
+
+Suggested stack:
+
+- Node.js.
+- TypeScript.
+- REST API.
+- Secure environment variables.
+- Schema validation.
+- Rate limiting.
+- Response caching.
+- Structured error handling.
+
+Use a free-tier-compatible deployment option where available.
+
+Do not make online infrastructure mandatory for local playback.
+
+## Suggested endpoints
+
+```text
+GET /api/v1/youtube/search
+GET /api/v1/youtube/videos
+GET /api/v1/youtube/playlists
+GET /api/v1/youtube/recommendations
+
+GET /api/v1/music/search
+GET /api/v1/music/artists
+GET /api/v1/music/albums
+
+GET /api/v1/apple/search
+GET /api/v1/apple/developer-token
+```
+
+Implement only endpoints supported by the actual provider APIs.
+
+## Backend security
+
+- HTTPS only.
+- API credential protection.
+- Input validation.
+- Output validation.
+- Rate limiting.
+- Request timeouts.
+- Request-size limits.
+- Abuse prevention.
+- Safe error responses.
+- Secret rotation.
+- Quota monitoring.
+- Logging without sensitive information.
+
+Do not embed private provider keys in the APK.
+
+Use server-side credentials only where the provider's terms permit it.
+
+---
+
+# 21. SECURITY AND PRIVACY REQUIREMENTS
+
+Security is mandatory.
+
+## Network security
+
+- HTTPS.
+- Certificate validation.
+- No production cleartext traffic.
+- No hardcoded secrets.
+- Safe API request handling.
+- Secure token expiration.
+- Rate limiting.
+
+Never disable certificate validation.
+
+## Android security
+
+- Android Keystore where appropriate.
+- Secure token storage.
+- Explicit exported-component configuration.
+- Permission minimization.
+- Safe intent handling.
+- WebView restrictions.
+- Dependency vulnerability checks.
+- Release-build shrinking and obfuscation.
+- Secure backup configuration.
+
+## WebView security
+
+- Disable unnecessary file access.
+- Disable unnecessary content access.
+- Restrict navigation.
+- Avoid unsafe JavaScript interfaces.
+- Prevent arbitrary external redirects.
+- Clean up resources.
+- Keep the official YouTube player behavior intact.
+
+## Privacy
+
+- Local music stays on-device.
+- No silent upload of personal files.
+- No unnecessary analytics.
+- No hidden tracking.
+- No unnecessary contacts permission.
+- No unnecessary location permission.
+- No unnecessary account registration.
+
+If optional analytics are introduced, require explicit opt-in.
+
+Do not preselect consent checkboxes.
+
+Do not bundle unrelated consent into one checkbox.
+
+If accounts are introduced in the future, provide a clear account deletion and data deletion process.
+
+---
+
+# 22. PERFORMANCE AND DEVICE COMPATIBILITY
+
+Target devices with:
+
+- 2 GB RAM.
+- 4 GB RAM.
+- 6 GB RAM.
+- 8 GB RAM and above.
+
+Optimize:
+
+- Cold start.
+- Image loading.
+- Artwork caching.
+- Lazy lists.
+- Database access.
+- WebView memory.
+- Audio resources.
+- Background services.
+- Network requests.
+- Animation performance.
+- Battery consumption.
+
+Use appropriate image sizes.
+
+Avoid loading every album image simultaneously.
+
+Prevent duplicate playback engines.
+
+Release resources when no longer needed.
+
+Provide:
+- Reduced motion mode.
+- Lower-memory behavior.
+- Efficient background processing.
+- Responsive layouts.
+- Correct window insets.
+- Portrait and landscape support where appropriate.
+
+---
+
+# 23. ACCESSIBILITY
+
+Implement:
+
+- Semantic labels.
+- Screen-reader support.
+- Accessible controls.
+- Minimum touch target sizes.
+- Text scaling.
+- High contrast.
+- Clear focus behavior.
+- Accessible rotary knob controls.
+- Reduced motion.
+- Readable error messages.
+
+The skeuomorphic design must not compromise usability.
+
+---
+
+# 24. ERROR HANDLING AND RECOVERY
+
+Handle the following conditions:
+
+### YouTube
+- API quota exhausted.
+- Invalid API key.
+- No results.
+- Video unavailable.
+- Embedding disabled.
+- Region restrictions.
+- Age restrictions.
+- Network error.
+- WebView failure.
+
+### Licensed providers
+- Authorization failure.
+- Expired token.
+- Subscription unavailable.
+- Unsupported region.
+- Playback failure.
+- Provider API unavailable.
+
+### Local music
+- File deleted.
+- File moved.
+- Unsupported format.
+- Permission denied.
+- Storage unavailable.
+- Invalid metadata.
+
+### Application
+- Database migration failure.
+- Background service interruption.
+- Audio focus loss.
+- Process recreation.
+- Network timeout.
+- Out-of-memory conditions.
+
+Show actionable error states.
+
+Do not crash because an external provider fails.
+
+Do not silently pretend that playback started.
+
+---
+
+# 25. TESTING AND QUALITY ASSURANCE
+
+Perform a full quality audit.
+
+## Unit tests
+- Search repository.
+- Pagination.
+- Deduplication.
+- Playlist operations.
+- Queue behavior.
+- Theme persistence.
+- Provider mapping.
+- Database operations.
+- Error handling.
+
+## Integration tests
+- MediaStore scanning.
+- Room database.
+- DataStore.
+- Media3.
+- MediaSession.
+- Backend API.
+- YouTube search.
+- Embedded-player navigation.
+
+## UI tests
+- Home.
+- Library.
+- Discovery.
+- Search.
+- Now Playing.
+- Settings.
+- Theme switching.
+- Playlist management.
+- Empty states.
+- Error states.
+
+## Device tests
+
+Test on:
+- Low-memory devices.
+- Mid-range Android devices.
+- High-end devices.
+- Different Android versions supported by the project.
+
+## Required final verification
+
+1. Clean Gradle build.
+2. Kotlin compilation.
+3. Unit tests.
+4. UI tests where practical.
+5. No unresolved dependencies.
+6. No missing resources.
+7. No navigation crashes.
+8. No obvious memory leaks.
+9. No duplicate playback service.
+10. No exposed secrets.
+11. No broken theme screens.
+12. No external YouTube redirect during normal embedded playback.
+13. Local music plays with the screen locked.
+14. Playback notifications work.
+15. Theme selection persists.
+16. Offline features remain usable.
+17. Search failures display correct messages.
+
+Never report successful tests unless they were actually executed.
+
+---
+
+# 26. FUTURE UPGRADES — OPTIONAL ROADMAP
+
+Do not delay the core application by implementing every advanced feature immediately.
+
+Create a roadmap with separate phases.
+
+## Phase 1 — Core foundation
+- Project audit.
+- Architecture cleanup.
+- Local library.
+- Local playback.
+- MediaSession.
+- Dual themes.
+- Home.
+- Now Playing.
+- Playlists.
+- Favorites.
+
+## Phase 2 — YouTube Discovery
+- Search API.
+- Search suggestions.
+- Pagination.
+- Recommendations.
+- Native discovery UI.
+- Official embedded playback.
+- WebView lifecycle and security.
+
+## Phase 3 — Licensed streaming
+- Provider evaluation.
+- Official SDK integration.
+- Authorization.
+- Catalog search.
+- Supported playback.
+- Provider-specific error handling.
+
+## Phase 4 — Premium audio experience
+- Skeuomorphic controls.
+- Rotary volume.
+- Vinyl mode.
+- Cassette mode.
+- Visualizer.
+- Equalizer.
+- Haptics.
+- Sleep timer.
+
+## Phase 5 — Offline and reliability
+- Offline-first database.
+- Caching.
+- Local history.
+- Authorized download management.
+- Backup and restore where appropriate.
+- Database migrations.
+
+## Phase 6 — Advanced personalization
+- User-controlled recommendations.
+- Listening statistics.
+- Custom playlists.
+- Smart library filters.
+- Recently discovered music.
+- Optional smart search.
+
+## Phase 7 — Final optimization
+- Memory optimization.
+- Battery optimization.
+- Security audit.
+- Accessibility audit.
+- Automated tests.
+- Release build.
+- Documentation.
+
+---
+
+# 27. OPTIONAL ADVANCED FEATURES
+
+Evaluate these features after the core system is stable.
+
+### Smart Music Organization
+- Automatic metadata cleanup.
+- Duplicate-track detection.
+- Missing artwork detection.
+- Genre organization where metadata is available.
+
+### Listening Statistics
+- Most-played songs.
+- Most-played artists.
+- Listening time.
+- Recently played.
+- Monthly listening summaries.
+
+Store statistics locally by default.
+
+### Sleep Timer
+- Stop playback after a selected duration.
+- Stop after current track.
+- Optional fade-out for supported local playback.
+
+### Audio Device Support
+- Bluetooth headphones.
+- Wired headphones.
+- Audio output selection where Android supports it.
+- Device connection status.
+- Headphone control integration.
+
+### Backup and Restore
+- Export playlists and preferences.
+- Restore application settings.
+- Do not export protected music files or provider credentials.
+- Never overwrite existing user data without confirmation.
+
+### Smart Recommendations
+- Similar artists.
+- Related songs.
+- User-selected genres.
+- Listening-history-based suggestions.
+- Recently discovered music.
+
+Recommendations must be transparent and controllable.
+
+---
+
+# 28. DESIGN ACCEPTANCE CRITERIA
+
+The final app must look like a premium independent music device.
+
+It must have:
+
+- Consistent black and white themes.
+- Real skeuomorphic controls.
+- Clean navigation.
+- Premium Now Playing screen.
+- High-quality album artwork.
+- Functional rotary volume.
+- Smooth vinyl and cassette animations.
+- Integrated YouTube Discovery.
+- Correct in-app embedded playback.
+- Clear source indicators.
+- Responsive layouts.
+- No unnecessary visual clutter.
+
+The UI must not look like an ordinary generated dashboard.
+
+Every interaction must be connected to real functionality.
+
+---
+
+# 29. FINAL DELIVERY REQUIREMENTS
+
+Deliver the following:
+
+1. Complete Android Studio project.
+2. Complete Kotlin source code.
+3. Complete Jetpack Compose UI.
+4. Complete navigation.
+5. Complete dual-theme system.
+6. Complete local music library.
+7. Complete Media3 playback implementation.
+8. MediaSessionService and notification controls.
+9. Complete YouTube Discovery.
+10. Official YouTube embedded-player integration.
+11. Licensed-provider integration where credentials and eligibility permit.
+12. Room database and migrations.
+13. DataStore preferences.
+14. Equalizer and audio-effect implementation where supported.
+15. Skeuomorphic Now Playing screen.
+16. Backend source code if required.
+17. `.env.example` without real secrets.
+18. Security configuration.
+19. Unit and integration tests.
+20. Build instructions.
+21. Installation instructions.
+22. API setup instructions.
+23. Feature documentation.
+24. Bug-fix report.
+25. Known limitations report.
+26. Future development roadmap.
+
+Provide a complete, buildable project rather than isolated code snippets.
+
+If an existing feature is broken, repair it before adding another feature.
+
+If a feature depends on external credentials, explain exactly what is needed.
+
+If a provider does not permit a requested behavior, do not bypass its restrictions.
+
+Do not remove existing working functionality without approval.
+
+---
+
+# 30. FINAL ACCEPTANCE CHECKLIST
+
+The project is complete only when the following conditions are verified:
+
+- [ ] Application builds successfully.
+- [ ] Existing features are preserved.
+- [ ] Local music scans automatically.
+- [ ] Local music plays correctly.
+- [ ] Background local playback works.
+- [ ] Lock-screen controls work.
+- [ ] Bluetooth controls work where supported.
+- [ ] Playlists work.
+- [ ] Favorites work.
+- [ ] Queue management works.
+- [ ] Search works.
+- [ ] YouTube Discovery is a native app screen.
+- [ ] YouTube search uses official API functionality.
+- [ ] Search pagination works.
+- [ ] Duplicate results are prevented.
+- [ ] Recommendations use real available data.
+- [ ] Selecting a YouTube result opens internal embedded playback.
+- [ ] Normal playback does not automatically open Chrome or the YouTube app.
+- [ ] YouTube restrictions are respected.
+- [ ] Licensed provider integration is genuine and authorized.
+- [ ] Black theme works everywhere.
+- [ ] White theme works everywhere.
+- [ ] Theme preference persists.
+- [ ] Skeuomorphic buttons work.
+- [ ] Rotary volume controls actual supported playback volume.
+- [ ] Visualizer behavior is accurately represented.
+- [ ] Equalizer works where supported.
+- [ ] Offline local features work.
+- [ ] No unauthorized music downloading exists.
+- [ ] No API secrets are exposed.
+- [ ] WebView is properly secured.
+- [ ] Database migrations preserve user data.
+- [ ] Error states work.
+- [ ] Performance is acceptable on low-memory devices.
+- [ ] Tests have actually been executed.
+- [ ] Final documentation is complete.
+
+**FINAL INSTRUCTION:**
+
+Build MIND MUSIC as a complete, secure, offline-first, premium Android music ecosystem. Prioritize reliability, authentic functionality, legal integrations, clean architecture and a polished dual-theme skeuomorphic experience.
+
+Do not sacrifice stability for visual effects. Do not sacrifice security for convenience. Do not sacrifice provider compliance to imitate features that external services do not permit.
+
+Inspect, implement, compile, test, fix and document every feature before declaring the project finished.

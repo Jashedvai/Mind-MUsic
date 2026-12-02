@@ -1,0 +1,6 @@
+{
+  "name": "MIND MUSIC",
+  "description": "Premium offline-first Android Hi-Fi music player, local library manager, and YouTube Discovery platform with dual Obsidian Black and Porcelain White skeuomorphic themes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
